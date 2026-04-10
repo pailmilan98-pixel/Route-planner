@@ -1,0 +1,412 @@
+/* ===================================================
+   Esküvői Útvonaltervező — Style
+   Colors: champagne + dark olive green
+   =================================================== */
+
+:root {
+  --champagne:        #F5E6C8;
+  --champagne-mid:    #EDD9A3;
+  --champagne-light:  #FAF3E4;
+  --champagne-border: #D9C99A;
+  --olive:            #4A5A28;
+  --olive-dark:       #2E3A14;
+  --olive-light:      #6B7C40;
+  --olive-muted:      #8A9660;
+  --text:             #1E2410;
+  --text-light:       #6B6845;
+  --warn-bg:          #FFF8E7;
+  --warn-border:      #C9A94A;
+  --warn-text:        #7A5C10;
+  --danger:           #9B1C1C;
+  --shadow:           rgba(46, 58, 20, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-color: var(--champagne-light);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Header ─────────────────────────────────────── */
+
+header {
+  background: linear-gradient(160deg, var(--olive-dark) 0%, var(--olive) 60%, var(--olive-light) 100%);
+  color: var(--champagne);
+  padding: 3rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.header-ornament {
+  color: var(--champagne-mid);
+  font-size: 1rem;
+  letter-spacing: 0.4rem;
+  margin-bottom: 0.6rem;
+  opacity: 0.8;
+}
+
+header h1 {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  margin: 0.4rem 0;
+  color: var(--champagne);
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--champagne-mid);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  margin-top: 0.4rem;
+}
+
+/* ── Main layout ─────────────────────────────────── */
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ── Controls card ───────────────────────────────── */
+
+.controls-card {
+  background: white;
+  border: 1px solid var(--champagne-border);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  align-items: flex-end;
+}
+
+.control-group {
+  flex: 1;
+  min-width: 210px;
+}
+
+.control-group label {
+  display: block;
+  font-family: sans-serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--olive);
+  margin-bottom: 0.55rem;
+}
+
+/* Select */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--olive);
+  pointer-events: none;
+}
+
+select {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border: 2px solid var(--champagne-border);
+  border-radius: 9px;
+  background: var(--champagne-light);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: 'Georgia', serif;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--olive);
+}
+
+/* Date buttons */
+.date-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.date-btn {
+  flex: 1;
+  min-width: 145px;
+  padding: 0.75rem 1rem;
+  background: var(--champagne-light);
+  border: 2px solid var(--champagne-border);
+  border-radius: 9px;
+  font-family: 'Georgia', serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+
+.date-btn:hover {
+  border-color: var(--olive-light);
+  background: var(--champagne);
+}
+
+.date-btn.active {
+  background: var(--olive);
+  border-color: var(--olive-dark);
+  color: var(--champagne);
+}
+
+/* Plan button */
+#plan-btn {
+  padding: 0.85rem 2.2rem;
+  background: var(--olive);
+  color: var(--champagne);
+  border: 2px solid var(--olive-dark);
+  border-radius: 9px;
+  font-family: 'Georgia', serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+#plan-btn:hover:not(:disabled) {
+  background: var(--olive-dark);
+  transform: translateY(-1px);
+}
+
+#plan-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Warning section ─────────────────────────────── */
+
+.warning-section {
+  margin-top: 1.75rem;
+}
+
+.warning-card {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 5px solid var(--warn-border);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+}
+
+.warning-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.warning-icon {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.warning-header h3 {
+  color: var(--warn-text);
+  font-size: 1.05rem;
+  font-weight: normal;
+}
+
+.warning-date {
+  font-family: sans-serif;
+  font-size: 0.88rem;
+  color: var(--warn-text);
+  font-style: italic;
+  margin-bottom: 0.9rem;
+}
+
+.closure-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.closure-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: sans-serif;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.85rem;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  gap: 1rem;
+}
+
+.closure-road {
+  color: var(--text);
+}
+
+.closure-time {
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+}
+
+.warning-advice {
+  font-family: sans-serif;
+  font-size: 0.87rem;
+  color: var(--warn-text);
+  line-height: 1.55;
+}
+
+.warning-advice strong {
+  color: var(--olive-dark);
+}
+
+/* ── Results / maps ──────────────────────────────── */
+
+.results-section {
+  margin-top: 1.75rem;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.map-card {
+  background: white;
+  border: 1px solid var(--champagne-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-card-header {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, var(--olive) 0%, var(--olive-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.map-card-header h2 {
+  color: var(--champagne);
+  font-size: 1.15rem;
+  font-weight: normal;
+  letter-spacing: 0.03em;
+}
+
+.distance-badge {
+  font-family: sans-serif;
+  font-size: 0.78rem;
+  color: var(--champagne-mid);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+
+.map-container {
+  height: 320px;
+  width: 100%;
+}
+
+.map-card-footer {
+  border-top: 1px solid var(--champagne-border);
+}
+
+.maps-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  color: var(--olive);
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-family: sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.18s, color 0.18s;
+}
+
+.maps-link:hover {
+  background: var(--champagne-light);
+  color: var(--olive-dark);
+}
+
+/* ── Footer ──────────────────────────────────────── */
+
+footer {
+  border-top: 1px solid var(--champagne-border);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-family: sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-top: 2.5rem;
+}
+
+/* ── Utility ─────────────────────────────────────── */
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 720px) {
+  .map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-card {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .control-group {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #plan-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .map-container {
+    height: 260px;
+  }
+
+  .closure-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esküvői Útvonaltervező</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+      <h1>Esküvői Útvonaltervező</h1>
+      <p class="subtitle">Tervezd meg az utat a nagy napra</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Controls -->
+    <section class="controls-section">
+      <div class="controls-card">
+
+        <div class="control-group">
+          <label for="origin">Honnan indulsz?</label>
+          <div class="select-wrapper">
+            <select id="origin">
+              <option value="">— Válassz várost —</option>
+              <option value="Budapest">Budapest</option>
+              <option value="Dombóvár">Dombóvár</option>
+              <option value="Kaposvár">Kaposvár</option>
+              <option value="Miskolc">Miskolc</option>
+              <option value="Pécs">Pécs</option>
+              <option value="Szekszárd">Szekszárd</option>
+              <option value="Szigetvár">Szigetvár</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Mikor utazol?</label>
+          <div class="date-buttons">
+            <button class="date-btn" data-date="2026-05-16">2026. május 16.</button>
+            <button class="date-btn" data-date="2026-05-30">2026. május 30.</button>
+          </div>
+        </div>
+
+        <button id="plan-btn" disabled>Útvonal megtervezése</button>
+
+      </div>
+    </section>
+
+    <!-- Closure warning -->
+    <section id="warning-section" class="warning-section hidden">
+      <div class="warning-card">
+        <div class="warning-header">
+          <span class="warning-icon">⚠️</span>
+          <h3>Kerékpáros verseny miatti útlezárások</h3>
+        </div>
+        <p class="warning-date" id="warning-date"></p>
+        <div class="closure-list">
+          <div class="closure-item">
+            <span class="closure-road">Pécs–Villány út</span>
+            <span class="closure-time">11:30 – 15:00</span>
+          </div>
+          <div class="closure-item">
+            <span class="closure-road">Villány belterület</span>
+            <span class="closure-time">11:30 – 14:30</span>
+          </div>
+          <div class="closure-item">
+            <span class="closure-road">Villány–Máriagyűd közötti út</span>
+            <span class="closure-time">11:30 – 14:30</span>
+          </div>
+          <div class="closure-item">
+            <span class="closure-road">Máriagyűd belterület</span>
+            <span class="closure-time">11:30 – 13:45</span>
+          </div>
+        </div>
+        <p class="warning-advice">
+          Az alábbi útvonalak figyelembe veszik a lezárásokat.
+          Javasoljuk, hogy <strong>11:30 előtt</strong> érj a célállomásra,
+          vagy <strong>15:00 után</strong> indulj el.
+        </p>
+      </div>
+    </section>
+
+    <!-- Map results -->
+    <section id="results-section" class="results-section hidden">
+      <div class="map-grid">
+
+        <div class="map-card">
+          <div class="map-card-header">
+            <h2>📍 Máriagyűd</h2>
+            <span class="distance-badge" id="dist-mariagyud"></span>
+          </div>
+          <div id="map-mariagyud" class="map-container"></div>
+          <div class="map-card-footer">
+            <a id="link-mariagyud" href="#" target="_blank" rel="noopener noreferrer" class="maps-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              Megnyitás Google Térképen
+            </a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-card-header">
+            <h2>📍 Villány</h2>
+            <span class="distance-badge" id="dist-villany"></span>
+          </div>
+          <div id="map-villany" class="map-container"></div>
+          <div class="map-card-footer">
+            <a id="link-villany" href="#" target="_blank" rel="noopener noreferrer" class="maps-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              Megnyitás Google Térképen
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Az útvonalak tájékoztató jellegűek. Indulás előtt ellenőrizd az aktuális forgalmi helyzetet.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WLs=" crossorigin=""></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
